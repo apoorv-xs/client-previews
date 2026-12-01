@@ -1,0 +1,683 @@
+:root {
+  --target-size: 24px;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@media (any-pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis-weight: none;
+  background: #080706;
+  color: #f3ede2;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+p,
+li {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+:where(button, a) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+
+:where(button, a):focus-visible {
+  outline: 2px solid #e6cfa4;
+  outline-offset: 2px;
+}
+
+.atelier-shell :where(button, a):focus-visible {
+  outline-color: #27231e;
+}
+
+.luxury-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Directory */
+.directory-shell {
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 20% 15%, rgba(200, 164, 100, 0.14), transparent 55%),
+    #080706;
+}
+
+.directory-card {
+  width: 100%;
+  max-inline-size: 420px;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(232, 213, 181, 0.3);
+  border-bottom: 1px solid rgba(232, 213, 181, 0.16);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.directory-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d6b67c;
+}
+
+.directory-card h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1rem + 2.2dvw, 1.9rem);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.directory-copy {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(243, 237, 226, 0.78);
+}
+
+.directory-links {
+  display: grid;
+  border-top: 1px solid rgba(232, 213, 181, 0.16);
+}
+
+.directory-link {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid rgba(232, 213, 181, 0.16);
+  color: inherit;
+  text-decoration: none;
+  transition: padding-inline-start 0.2s ease, border-color 0.2s ease;
+}
+
+.directory-link:hover {
+  padding-inline-start: 0.55rem;
+  border-bottom-color: rgba(214, 182, 124, 0.75);
+}
+
+.directory-brand {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+.directory-meta {
+  font-size: 0.76rem;
+  color: rgba(243, 237, 226, 0.72);
+}
+
+/* Shared Topbar & Hairline List */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.hairline-list {
+  display: grid;
+  border-top: 1px solid currentColor;
+}
+
+.maison-shell .hairline-list {
+  border-top-color: rgba(214, 182, 124, 0.24);
+}
+
+.atelier-shell .hairline-list {
+  border-top-color: rgba(28, 26, 23, 0.16);
+}
+
+.hairline-row {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  padding: 0.7rem 0.5rem 0.7rem 0.75rem;
+  display: grid;
+  gap: 0.16rem;
+  transition: background-color 0.18s ease, border-left-color 0.18s ease;
+}
+
+.hairline-row--jewellery {
+  border-bottom-color: rgba(214, 182, 124, 0.18);
+}
+
+.hairline-row--jewellery.is-selected {
+  border-left-color: #e6cfa4;
+  background: linear-gradient(90deg, rgba(214, 182, 124, 0.12), transparent 85%);
+}
+
+.hairline-row--clinic {
+  border-bottom-color: rgba(28, 26, 23, 0.12);
+}
+
+.hairline-row--clinic.is-selected {
+  border-left-color: #5f482b;
+  background: linear-gradient(90deg, rgba(140, 109, 70, 0.1), transparent 85%);
+}
+
+.hairline-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hairline-title-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+.hairline-idx {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #5f482b;
+  inline-size: 1.4rem;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-title {
+  font-weight: 500;
+  font-size: 0.86rem;
+  letter-spacing: -0.005em;
+}
+
+.hairline-spec {
+  flex: none;
+  font-size: 0.72rem;
+  opacity: 0.76;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-sub {
+  font-size: 0.77rem;
+  line-height: 1.42;
+  opacity: 0.78;
+}
+
+/* =========================================================
+   TEMPLATE 1: MAISON JEWELLERY (Glamour Dubai)
+   ========================================================= */
+.maison-shell {
+  min-block-size: 100dvh;
+  max-inline-size: 460px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 1.1rem;
+  padding-top: max(0.65rem, env(safe-area-inset-top, 0px));
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  background: #080706;
+  color: #f3ede2;
+}
+
+.maison-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(214, 182, 124, 0.2);
+}
+
+.maison-district {
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #dfbe82;
+  min-inline-size: 0;
+  text-align: right;
+}
+
+.maison-main {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 0.75rem;
+}
+
+.maison-lookbook {
+  display: grid;
+  grid-template-columns: 1fr 104px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.85rem;
+  background: linear-gradient(145deg, rgba(26, 22, 17, 0.95), rgba(12, 10, 8, 0.98));
+  border: 1px solid rgba(214, 182, 124, 0.28);
+}
+
+.maison-lookbook-copy {
+  display: grid;
+  gap: 0.32rem;
+  min-inline-size: 0;
+}
+
+.maison-brand {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #dfbe82;
+}
+
+.maison-headline {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.48rem, 1.15rem + 1.8dvw, 1.88rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: #f8f1e4;
+}
+
+.maison-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: rgba(243, 237, 226, 0.8);
+}
+
+.maison-stars {
+  color: #efd4a3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.maison-gem-box {
+  position: relative;
+  inline-size: 104px;
+  block-size: 104px;
+}
+
+.maison-sub {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: rgba(243, 237, 226, 0.82);
+}
+
+.maison-meta-strip {
+  display: grid;
+  gap: 0.28rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid rgba(214, 182, 124, 0.18);
+  border-bottom: 1px solid rgba(214, 182, 124, 0.18);
+  font-size: 0.6875rem;
+}
+
+.maison-standards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #dfbe82;
+}
+
+.maison-standards li {
+  white-space: nowrap;
+}
+
+.maison-hours {
+  color: rgba(243, 237, 226, 0.74);
+}
+
+.hairline-roman {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: #dfbe82;
+  inline-size: 1.4rem;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.maison-services {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.maison-section-bar,
+.atelier-section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.maison-section-bar h2,
+.atelier-section-bar h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.12rem;
+}
+
+.maison-section-bar span,
+.atelier-section-bar span {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+/* =========================================================
+   TEMPLATE 2: ATELIER CLINIC (Saimari London)
+   ========================================================= */
+.atelier-shell {
+  min-block-size: 100dvh;
+  max-inline-size: 460px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 1.1rem;
+  padding-top: max(0.65rem, env(safe-area-inset-top, 0px));
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  background: #f7f4ef;
+  color: #1c1a17;
+}
+
+.atelier-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(28, 26, 23, 0.12);
+}
+
+.atelier-location {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5f482b;
+  font-weight: 600;
+  min-inline-size: 0;
+  text-align: right;
+}
+
+.atelier-main {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.atelier-hero {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.atelier-banner {
+  position: relative;
+  padding: 1rem 0.9rem;
+  border: 1px solid rgba(140, 109, 70, 0.25);
+  background: rgba(255, 253, 249, 0.84);
+  overflow: hidden;
+}
+
+.atelier-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.atelier-identity {
+  display: grid;
+  gap: 0.28rem;
+  min-inline-size: 0;
+}
+
+.atelier-brand {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #5f482b;
+}
+
+.atelier-headline {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.52rem, 1.15rem + 2dvw, 1.92rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.atelier-score-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(140, 109, 70, 0.25);
+}
+
+.atelier-score-num {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #5f482b;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-score-label {
+  font-size: 0.6875rem;
+  color: rgba(28, 26, 23, 0.76);
+  margin-top: 0.22rem;
+}
+
+.atelier-sub {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: rgba(28, 26, 23, 0.84);
+}
+
+.atelier-meta-bar {
+  display: grid;
+  gap: 0.28rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid rgba(28, 26, 23, 0.12);
+  border-bottom: 1px solid rgba(28, 26, 23, 0.12);
+  font-size: 0.6875rem;
+}
+
+.atelier-standards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5f482b;
+  font-weight: 600;
+}
+
+.atelier-standards li {
+  white-space: nowrap;
+}
+
+.atelier-hours {
+  color: rgba(28, 26, 23, 0.74);
+}
+
+.atelier-services {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.maison-eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 226, 0.74);
+  white-space: nowrap;
+}
+
+.maison-concierge-note,
+.atelier-concierge-note {
+  list-style: none;
+  padding: 0.35rem 0 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28rem 0.9rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.maison-concierge-note {
+  color: rgba(214, 182, 124, 0.78);
+}
+
+.atelier-brand-tag {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(28, 26, 23, 0.74);
+  white-space: nowrap;
+}
+
+.atelier-concierge-note {
+  color: #5f482b;
+}
+
+.maison-concierge-note li,
+.atelier-concierge-note li {
+  white-space: nowrap;
+}
+
+/* Sticky 1-tap WhatsApp CTA */
+.sticky-cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.55rem;
+  padding-left: max(1.1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.1rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(0.7rem, env(safe-area-inset-bottom, 0px));
+}
+
+.sticky-cta-bar--jewellery {
+  background: linear-gradient(180deg, rgba(8, 7, 6, 0) 0%, rgba(8, 7, 6, 0.97) 30%);
+}
+
+.sticky-cta-bar--clinic {
+  background: linear-gradient(180deg, rgba(247, 244, 239, 0) 0%, rgba(247, 244, 239, 0.97) 30%);
+}
+
+.whatsapp-cta {
+  width: 100%;
+  max-inline-size: 428px;
+  min-block-size: 48px;
+  padding: 0.62rem 1rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 0.1rem;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.whatsapp-cta:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-link,
+  .hairline-row,
+  .whatsapp-cta {
+    transition: none;
+  }
+  .whatsapp-cta:active {
+    transform: none;
+  }
+}
+
+.whatsapp-cta--jewellery {
+  background: linear-gradient(135deg, #e0c188 0%, #b9914b 100%);
+  color: #14110d;
+  box-shadow: 0 10px 26px rgba(200, 164, 100, 0.24);
+}
+
+.whatsapp-cta--clinic {
+  background: #1c1a17;
+  color: #f9f6f0;
+  box-shadow: 0 10px 24px rgba(28, 26, 23, 0.2);
+}
+
+.cta-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+.cta-sub {
+  font-size: 0.71rem;
+  opacity: 0.96;
+}
