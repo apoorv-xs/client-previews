@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 interface LuxuryCanvasProps {
-  variant: 'jewellery' | 'clinic';
+  variant: 'jewellery' | 'clinic' | 'interior';
 }
 
 const VERT_SRC = `
@@ -98,6 +98,33 @@ void main() {
 }
 `;
 
+const FRAG_INTERIOR = `
+precision mediump float;
+varying vec2 v_uv;
+uniform float u_time;
+uniform vec2 u_res;
+
+void main() {
+  vec2 uv = v_uv;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+
+  float t = u_time * 0.18;
+  // Subtle architectural fluted-travertine light bands
+  float flute = 0.5 + 0.5 * sin(p.x * 16.0 + sin(p.y * 2.5 + t) * 0.6);
+  float sunShaft = smoothstep(0.65, -0.35, p.x * 0.7 + p.y * 0.9 + sin(t) * 0.08);
+
+  vec3 travertine = vec3(0.945, 0.922, 0.882);
+  vec3 sandstone = vec3(0.875, 0.824, 0.745);
+  vec3 bronze = vec3(0.54, 0.40, 0.24);
+
+  vec3 col = mix(sandstone, travertine, sunShaft * 0.78 + flute * 0.14);
+  col = mix(col, bronze, (1.0 - flute) * 0.07);
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
 function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
   const s = gl.createShader(type);
   if (!s) return null;
@@ -147,7 +174,13 @@ export function LuxuryCanvas({ variant }: LuxuryCanvasProps) {
     }
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, variant === 'jewellery' ? FRAG_JEWELLERY : FRAG_CLINIC);
+    const fragSrc =
+      variant === 'jewellery'
+        ? FRAG_JEWELLERY
+        : variant === 'clinic'
+          ? FRAG_CLINIC
+          : FRAG_INTERIOR;
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSrc);
     const prog = gl.createProgram();
     if (!vs || !fs || !prog) return;
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CLIENTS, getClientBySlug } from './data/clients';
 import { ClinicPreview } from './templates/ClinicPreview';
+import { InteriorPreview } from './templates/InteriorPreview';
 import { JewelleryPreview } from './templates/JewelleryPreview';
 
 function safeDecode(raw: string): string | null {
@@ -62,11 +63,13 @@ export function App() {
       );
     }
 
-    return client.category === 'jewellery' ? (
-      <JewelleryPreview key={client.slug} client={client} />
-    ) : (
-      <ClinicPreview key={client.slug} client={client} />
-    );
+    if (client.category === 'jewellery') {
+      return <JewelleryPreview key={client.slug} client={client} />;
+    }
+    if (client.category === 'interior') {
+      return <InteriorPreview key={client.slug} client={client} />;
+    }
+    return <ClinicPreview key={client.slug} client={client} />;
   }
 
   return (
@@ -87,7 +90,10 @@ export function App() {
             >
               <span className="directory-brand">{c.brandName}</span>
               <span className="directory-meta">
-                {c.eyebrow} · {c.rating}★ ({c.reviewCount})
+                {c.eyebrow}
+                {c.rating && c.reviewCount !== undefined
+                  ? ` · ${c.rating}★ (${c.reviewCount.toLocaleString()})`
+                  : ` · ${c.city}`}
               </span>
             </a>
           ))}

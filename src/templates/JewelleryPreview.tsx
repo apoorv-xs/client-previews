@@ -49,12 +49,14 @@ export function JewelleryPreview({ client }: Props) {
               <div className="headline-mask">
                 <h1 className="maison-headline headline-reveal">{client.headline}</h1>
               </div>
-              <div className="maison-proof" aria-label="Client rating">
-                <span className="maison-stars">
-                  <span aria-hidden="true">★</span> {client.rating}
-                </span>
-                <span>{client.reviewCount.toLocaleString()} verified reviews</span>
-              </div>
+              {client.rating && client.reviewCount !== undefined && (
+                <div className="maison-proof" aria-label="Client rating">
+                  <span className="maison-stars">
+                    <span aria-hidden="true">★</span> {client.rating}
+                  </span>
+                  <span>{client.reviewCount.toLocaleString()} verified reviews</span>
+                </div>
+              )}
             </div>
 
             <div className="maison-gem-box" aria-hidden="true">

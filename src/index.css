@@ -239,7 +239,8 @@ li {
   border-top-color: rgba(214, 182, 124, 0.24);
 }
 
-.atelier-shell .hairline-list {
+.atelier-shell .hairline-list,
+.studio-shell .hairline-list {
   border-top-color: rgba(28, 26, 23, 0.16);
 }
 
@@ -272,9 +273,14 @@ li {
   border-bottom-color: rgba(28, 26, 23, 0.12);
 }
 
-.hairline-row--clinic.is-selected {
+.hairline-row--clinic.is-selected,
+.hairline-row--interior.is-selected {
   border-left-color: #5f482b;
   background: linear-gradient(90deg, rgba(140, 109, 70, 0.1), transparent 85%);
+}
+
+.hairline-row--interior {
+  border-bottom-color: rgba(28, 26, 23, 0.12);
 }
 
 .hairline-row-top {
@@ -756,10 +762,209 @@ li {
   opacity: 0.96;
 }
 
+.vignette-overlay--interior {
+  background:
+    radial-gradient(ellipse at 25% 12%, rgba(255, 250, 240, 0.4), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(120, 88, 52, 0.09) 100%);
+}
+
+/* =========================================================
+   TEMPLATE 3: ARCHITECTURAL STUDIO (Meraki Jaipur)
+   ========================================================= */
+.studio-shell {
+  min-block-size: 100dvh;
+  max-inline-size: 460px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 1.1rem;
+  padding-top: max(0.65rem, env(safe-area-inset-top, 0px));
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  background: #f3ede2;
+  color: #211a14;
+}
+
+.studio-shell :where(button, a):focus-visible {
+  outline-color: #3d2c1b;
+}
+
+.studio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(33, 26, 20, 0.15);
+}
+
+.studio-eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(33, 26, 20, 0.74);
+  white-space: nowrap;
+}
+
+.studio-location {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b4c2b;
+  font-weight: 600;
+  min-inline-size: 0;
+  text-align: right;
+}
+
+.studio-main {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.studio-hero {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.studio-banner {
+  position: relative;
+  padding: 1.05rem 0.95rem;
+  border: 1px solid rgba(107, 76, 43, 0.28);
+  overflow: hidden;
+}
+
+.studio-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.studio-brand {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #5c4023;
+}
+
+.studio-headline {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.52rem, 1.15rem + 2dvw, 1.92rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.studio-proof {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: rgba(33, 26, 20, 0.8);
+  padding-top: 0.15rem;
+}
+
+.studio-stars {
+  color: #5c4023;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-sub {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: rgba(33, 26, 20, 0.84);
+}
+
+.studio-meta-bar {
+  display: grid;
+  gap: 0.28rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid rgba(33, 26, 20, 0.14);
+  border-bottom: 1px solid rgba(33, 26, 20, 0.14);
+  font-size: 0.6875rem;
+}
+
+.studio-standards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c4023;
+  font-weight: 600;
+}
+
+.studio-standards li {
+  white-space: nowrap;
+}
+
+.studio-hours {
+  color: rgba(33, 26, 20, 0.74);
+}
+
+.studio-services {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.studio-section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-section-bar h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.12rem;
+}
+
+.studio-section-bar span {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+.studio-concierge-note {
+  list-style: none;
+  padding: 0.35rem 0 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28rem 0.9rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #5c4023;
+}
+
+.studio-concierge-note li {
+  white-space: nowrap;
+}
+
+.sticky-cta-bar--interior {
+  background: linear-gradient(180deg, rgba(243, 237, 226, 0) 0%, rgba(243, 237, 226, 0.97) 30%);
+}
+
+.whatsapp-cta--interior {
+  background: #3a2a1a;
+  color: #faf5ec;
+  box-shadow: 0 10px 24px rgba(58, 42, 26, 0.22);
+}
+
 /* Desktop 2-column editorial layout (>= 900px) */
 @media (min-width: 900px) {
   .maison-shell,
-  .atelier-shell {
+  .atelier-shell,
+  .studio-shell {
     max-inline-size: 980px;
     padding-inline: 2.5rem;
     padding-top: 2rem;

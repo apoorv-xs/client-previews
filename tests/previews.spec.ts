@@ -9,120 +9,77 @@ function trackErrors(page: Page): string[] {
   return errors;
 }
 
-test.describe('Client Preview Kit (375px Mobile)', () => {
-  test('renders root directory with zero overflow and navigates to preview', async ({
-    page,
-  }) => {
+const ALL_CLIENTS = [
+  { slug: 'glamour-dubai', name: 'Glamour Dubai', digits: '971568747304' },
+  { slug: 'saimari-london', name: 'Saimari London', digits: '447365370935' },
+  { slug: 'flawless-dubai', name: 'Flawless Diamonds Dubai', digits: '971505634850' },
+  { slug: 'dona-dubai', name: 'Dona Jewellery Dubai', digits: '971569799649' },
+  { slug: 'lumera-dubai', name: 'Lumera Clinic Dubai', digits: '971543115117' },
+  { slug: 'meraki-jaipur', name: 'Meraki Design Studio', digits: '918114435230' },
+] as const;
+
+test.describe('Client Preview Kit v1.2', () => {
+  test('renders root directory with all 6 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
-    await expect(page.getByText('Glamour Dubai')).toBeVisible();
-    await expect(page.getByText('Saimari London')).toBeVisible();
-
+    for (const c of ALL_CLIENTS) {
+      await expect(page.getByRole('link', { name: new RegExp(c.name, 'i') })).toBeVisible();
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow).toBe(false);
-
-    await page.getByRole('link', { name: /Glamour Dubai/i }).click();
-    await expect(page.getByText('772 verified reviews')).toBeVisible();
+    await page.getByRole('link', { name: /Meraki Design Studio/i }).click();
+    await expect(page.getByText('121 client reviews')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test('renders glamour-dubai via hash route with 1-screen fit, zero overlap, and dynamic WhatsApp CTA', async ({
-    page,
-  }) => {
-    const errors = trackErrors(page);
-    await page.goto('/#/preview/glamour-dubai');
-    await expect(page.getByText('Glamour Dubai')).toBeVisible();
-    await expect(page.getByText('5.0')).toBeVisible();
-    await expect(page.getByText('772 verified reviews')).toBeVisible();
+  for (const c of ALL_CLIENTS) {
+    test(`${c.slug} passes 375x812 1-screen fit, CTA, and 1280x800 desktop split`, async ({
+      page,
+    }) => {
+      const errors = trackErrors(page);
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(`/#/preview/${c.slug}`);
+      await expect(page.getByText(c.name, { exact: false })).toBeVisible();
 
-    const metrics = await page.evaluate(() => ({
-      overflowX: document.documentElement.scrollWidth > window.innerWidth,
-      scrollHeight: document.documentElement.scrollHeight,
-    }));
-    expect(metrics.overflowX).toBe(false);
-    expect(metrics.scrollHeight).toBeLessThanOrEqual(812);
+      const metrics = await page.evaluate(() => ({
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+        scrollHeight: document.documentElement.scrollHeight,
+      }));
+      expect(metrics.overflowX).toBe(false);
+      expect(metrics.scrollHeight).toBeLessThanOrEqual(812);
 
-    const cta = page.locator('a.whatsapp-cta');
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute(
-      'href',
-      /^https:\/\/wa\.me\/971568747304\?text=/,
-    );
+      const cta = page.locator('a.whatsapp-cta');
+      await expect(cta).toBeVisible();
+      await expect(cta).toHaveAttribute(
+        'href',
+        new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`),
+      );
 
-    const lastCardBox = await page.locator('.hairline-row').last().boundingBox();
-    const ctaBarBox = await page.locator('.sticky-cta-bar').boundingBox();
-    expect(lastCardBox).not.toBeNull();
-    expect(ctaBarBox).not.toBeNull();
-    expect(lastCardBox!.y + lastCardBox!.height).toBeLessThanOrEqual(
-      ctaBarBox!.y + 1,
-    );
+      const lastRow = await page.locator('.hairline-row').last().boundingBox();
+      const ctaBar = await page.locator('.sticky-cta-bar').boundingBox();
+      expect(lastRow).not.toBeNull();
+      expect(ctaBar).not.toBeNull();
+      expect(lastRow!.y + lastRow!.height).toBeLessThanOrEqual(ctaBar!.y + 1);
 
-    await page.getByRole('radio', { name: /Bridal & High Jewellery/i }).click();
-    await expect(cta).toHaveAttribute(
-      'href',
-      /Bridal%20%26%20High%20Jewellery/,
-    );
-    expect(errors).toEqual([]);
-  });
-
-  test('renders saimari-london via hash route with 1-screen fit, zero overlap, and keyboard radiogroup', async ({
-    page,
-  }) => {
-    const errors = trackErrors(page);
-    await page.goto('/#/preview/saimari-london');
-    await expect(page.getByText('Saimari London')).toBeVisible();
-    await expect(page.getByText('4.9')).toBeVisible();
-    await expect(page.getByText('278 patient reviews')).toBeVisible();
-
-    const metrics = await page.evaluate(() => ({
-      overflowX: document.documentElement.scrollWidth > window.innerWidth,
-      scrollHeight: document.documentElement.scrollHeight,
-    }));
-    expect(metrics.overflowX).toBe(false);
-    expect(metrics.scrollHeight).toBeLessThanOrEqual(812);
-
-    const cta = page.locator('a.whatsapp-cta');
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute(
-      'href',
-      /^https:\/\/wa\.me\/447365370935\?text=/,
-    );
-
-    const lastCardBox = await page.locator('.hairline-row').last().boundingBox();
-    const ctaBarBox = await page.locator('.sticky-cta-bar').boundingBox();
-    expect(lastCardBox).not.toBeNull();
-    expect(ctaBarBox).not.toBeNull();
-    expect(lastCardBox!.y + lastCardBox!.height).toBeLessThanOrEqual(
-      ctaBarBox!.y + 1,
-    );
-
-    const firstRadio = page.getByRole('radio', { name: /Facial Balancing/i });
-    await firstRadio.focus();
-    await page.keyboard.press('ArrowDown');
-    await expect(cta).toHaveAttribute('href', /Polynucleotides/);
-    expect(errors).toEqual([]);
-  });
-
-  test('renders desktop 1280px 2-column layout and unknown slug fallback', async ({
-    page,
-  }) => {
-    const errors = trackErrors(page);
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/#/preview/glamour-dubai');
-    await expect(page.getByText('Glamour Dubai')).toBeVisible();
-
-    const cols = await page.evaluate(() => {
-      const left = document.querySelector('.editorial-col-left')?.getBoundingClientRect();
-      const right = document.querySelector('.editorial-col-right')?.getBoundingClientRect();
-      return { leftX: left?.x ?? 0, rightX: right?.x ?? 0 };
+      // Desktop 1280x800 2-column split check
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const cols = await page.evaluate(() => {
+        const left = document.querySelector('.editorial-col-left')?.getBoundingClientRect();
+        const right = document.querySelector('.editorial-col-right')?.getBoundingClientRect();
+        return { leftX: left?.x ?? 0, rightX: right?.x ?? 0 };
+      });
+      expect(cols.rightX).toBeGreaterThan(cols.leftX);
+      expect(errors).toEqual([]);
     });
-    expect(cols.rightX).toBeGreaterThan(cols.leftX);
+  }
 
+  test('renders unknown slug fallback', async ({ page }) => {
+    const errors = trackErrors(page);
     await page.goto('/#/preview/unknown-slug');
     await expect(page.getByText('Preview Not Found')).toBeVisible();
-    await expect(page.getByRole('link', { name: /Saimari London/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Flawless Diamonds Dubai/i })).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

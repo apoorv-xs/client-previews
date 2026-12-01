@@ -52,12 +52,21 @@ export function ClinicPreview({ client }: Props) {
                   </div>
                 </div>
                 <div className="atelier-score-block" aria-label="Patient rating">
-                  <span className="atelier-score-num">
-                    <span aria-hidden="true">★</span> {client.rating}
-                  </span>
-                  <span className="atelier-score-label">
-                    {client.reviewCount.toLocaleString()} patient reviews
-                  </span>
+                  {client.rating && client.reviewCount !== undefined ? (
+                    <>
+                      <span className="atelier-score-num">
+                        <span aria-hidden="true">★</span> {client.rating}
+                      </span>
+                      <span className="atelier-score-label">
+                        {client.reviewCount.toLocaleString()} patient reviews
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="atelier-score-num">{client.city}</span>
+                      <span className="atelier-score-label">Physician&#8209;led</span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
