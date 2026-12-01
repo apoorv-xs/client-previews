@@ -105,12 +105,20 @@ test.describe('Client Preview Kit (375px Mobile)', () => {
     expect(errors).toEqual([]);
   });
 
-  test('supports path routing /preview/glamour-dubai and unknown slug fallback', async ({
+  test('renders desktop 1280px 2-column layout and unknown slug fallback', async ({
     page,
   }) => {
     const errors = trackErrors(page);
-    await page.goto('/preview/glamour-dubai');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/#/preview/glamour-dubai');
     await expect(page.getByText('Glamour Dubai')).toBeVisible();
+
+    const cols = await page.evaluate(() => {
+      const left = document.querySelector('.editorial-col-left')?.getBoundingClientRect();
+      const right = document.querySelector('.editorial-col-right')?.getBoundingClientRect();
+      return { leftX: left?.x ?? 0, rightX: right?.x ?? 0 };
+    });
+    expect(cols.rightX).toBeGreaterThan(cols.leftX);
 
     await page.goto('/#/preview/unknown-slug');
     await expect(page.getByText('Preview Not Found')).toBeVisible();

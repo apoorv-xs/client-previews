@@ -4,163 +4,204 @@ interface LuxuryCanvasProps {
   variant: 'jewellery' | 'clinic';
 }
 
+const VERT_SRC = `
+attribute vec2 a_pos;
+varying vec2 v_uv;
+void main() {
+  v_uv = a_pos * 0.5 + 0.5;
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+const FRAG_JEWELLERY = `
+precision mediump float;
+varying vec2 v_uv;
+uniform float u_time;
+uniform vec2 u_res;
+
+float facetWave(vec2 p, float angle, float freq) {
+  vec2 d = vec2(cos(angle), sin(angle));
+  return abs(sin(dot(p, d) * freq));
+}
+
+void main() {
+  vec2 uv = (v_uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+  float r = length(uv);
+  float a = atan(uv.y, uv.x);
+
+  // Octagonal emerald/brilliant gem silhouette mask
+  float seg = 6.2831853 / 8.0;
+  float poly = cos(floor(0.5 + a / seg) * seg - a) * r;
+  float mask = smoothstep(0.43, 0.415, poly);
+  float tableMask = smoothstep(0.22, 0.205, poly);
+
+  // Refractive dispersion caustics (RGB micro-offset)
+  float t = u_time * 0.35;
+  float cR = facetWave(uv, a * 0.5 + t, 14.0) * facetWave(uv, -a + t * 0.7, 9.0);
+  float cG = facetWave(uv + 0.008, a * 0.5 + t + 0.04, 14.0) * facetWave(uv, -a + t * 0.7, 9.0);
+  float cB = facetWave(uv - 0.008, a * 0.5 + t + 0.08, 14.0) * facetWave(uv, -a + t * 0.7, 9.0);
+
+  vec3 gold = vec3(0.88, 0.75, 0.52);
+  vec3 fire = vec3(cR, cG * 0.96, cB * 0.9) * vec3(1.0, 0.92, 0.78);
+  vec3 core = mix(vec3(0.14, 0.11, 0.08), gold * 0.85, 0.35 + 0.65 * fire.r);
+  core += fire * 0.42 * (1.0 - tableMask * 0.4);
+
+  // Crisp bezel & table specular edge
+  float bezel = smoothstep(0.018, 0.0, abs(poly - 0.415));
+  float tableEdge = smoothstep(0.012, 0.0, abs(poly - 0.21));
+  core += vec3(1.0, 0.96, 0.86) * (bezel * 0.7 + tableEdge * 0.55);
+
+  // Subtle rotating glint
+  float glint = pow(max(0.0, cos(a * 4.0 - u_time * 0.9)), 12.0) * smoothstep(0.45, 0.12, r);
+  core += vec3(1.0, 0.97, 0.9) * glint * 0.55;
+
+  // Soft ambient halo outside gem
+  float halo = exp(-r * 3.8) * 0.28;
+  vec3 bg = vec3(0.047, 0.039, 0.031) + gold * halo;
+  vec3 col = mix(bg, core, mask);
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const FRAG_CLINIC = `
+precision mediump float;
+varying vec2 v_uv;
+uniform float u_time;
+uniform vec2 u_res;
+
+void main() {
+  vec2 uv = v_uv;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+
+  float t = u_time * 0.28;
+  float w1 = sin(p.x * 4.2 + t + cos(p.y * 3.1 - t * 0.6));
+  float w2 = cos(p.y * 5.0 - t * 0.8 + sin(p.x * 2.6 + t * 0.5));
+  float silk = 0.5 + 0.5 * sin((w1 + w2) * 1.4);
+
+  // Contour light ribbons
+  float ribbon = smoothstep(0.08, 0.0, abs(fract(silk * 2.5) - 0.5));
+
+  vec3 alabaster = vec3(0.988, 0.980, 0.965);
+  vec3 warmStone = vec3(0.925, 0.898, 0.855);
+  vec3 bronze = vec3(0.55, 0.43, 0.28);
+
+  vec3 col = mix(alabaster, warmStone, silk * 0.55);
+  col = mix(col, bronze, ribbon * 0.14);
+
+  // Soft directional sunlight bloom top-right
+  float sun = exp(-length(p - vec2(0.35, 0.28)) * 2.4) * 0.08;
+  col += vec3(0.88, 0.78, 0.64) * sun;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+  const s = gl.createShader(type);
+  if (!s) return null;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    gl.deleteShader(s);
+    return null;
+  }
+  return s;
+}
+
 export function LuxuryCanvas({ variant }: LuxuryCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = 0;
-    let t = 0;
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' });
+
+    if (!gl) {
+      // Graceful 2D fallback
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const draw2D = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const g = ctx.createRadialGradient(rect.width * 0.5, rect.height * 0.5, 4, rect.width * 0.5, rect.height * 0.5, rect.width * 0.55);
+        if (variant === 'jewellery') {
+          g.addColorStop(0, 'rgba(222, 192, 136, 0.35)');
+          g.addColorStop(1, 'rgba(12, 10, 8, 1)');
+        } else {
+          g.addColorStop(0, 'rgba(247, 244, 239, 1)');
+          g.addColorStop(1, 'rgba(232, 224, 212, 1)');
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+      };
+      draw2D();
+      window.addEventListener('resize', draw2D);
+      return () => window.removeEventListener('resize', draw2D);
+    }
+
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, variant === 'jewellery' ? FRAG_JEWELLERY : FRAG_CLINIC);
+    const prog = gl.createProgram();
+    if (!vs || !fs || !prog) return;
+
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const locPos = gl.getAttribLocation(prog, 'a_pos');
+    const locTime = gl.getUniformLocation(prog, 'u_time');
+    const locRes = gl.getUniformLocation(prog, 'u_res');
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
     resize();
     window.addEventListener('resize', resize);
 
-    const drawJewellery = (w: number, h: number, time: number) => {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const r = Math.min(w, h) * 0.41;
+    let rafId = 0;
+    let t = 0;
 
-      // Luminous warm champagne & white diamond halo
-      const halo = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.45);
-      halo.addColorStop(0, 'rgba(255, 244, 218, 0.38)');
-      halo.addColorStop(0.45, 'rgba(222, 188, 124, 0.16)');
-      halo.addColorStop(1, 'rgba(12, 10, 8, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, w, h);
+    const render = () => {
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+      if (locTime) gl.uniform1f(locTime, t);
+      if (locRes) gl.uniform2f(locRes, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      // Brilliant-cut diamond facets with crisp white/gold fire
-      const rot = time * 0.18;
-      const sides = 8;
-      const outer: [number, number][] = [];
-      const crown: [number, number][] = [];
-      const table: [number, number][] = [];
-
-      for (let i = 0; i < sides; i++) {
-        const a = rot + (i * Math.PI * 2) / sides;
-        const a2 = a + Math.PI / sides;
-        outer.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-        crown.push([cx + Math.cos(a2) * r * 0.72, cy + Math.sin(a2) * r * 0.72]);
-        table.push([cx + Math.cos(a) * r * 0.44, cy + Math.sin(a) * r * 0.44]);
-      }
-
-      for (let i = 0; i < sides; i++) {
-        const nxt = (i + 1) % sides;
-        const light = 0.5 + 0.5 * Math.cos(rot + (i * Math.PI * 2) / sides - 0.7);
-        const alpha = 0.14 + light * 0.34;
-        ctx.fillStyle = `rgba(255, 246, 224, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(outer[i][0], outer[i][1]);
-        ctx.lineTo(outer[nxt][0], outer[nxt][1]);
-        ctx.lineTo(crown[i][0], crown[i][1]);
-        ctx.closePath();
-        ctx.fill();
-
-        const innerAlpha = 0.1 + (1 - light) * 0.28;
-        ctx.fillStyle = `rgba(232, 202, 146, ${innerAlpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(crown[i][0], crown[i][1]);
-        ctx.lineTo(table[i][0], table[i][1]);
-        ctx.lineTo(table[nxt][0], table[nxt][1]);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Bright table facet gradient
-      const tableGrad = ctx.createLinearGradient(cx - r * 0.4, cy - r * 0.4, cx + r * 0.4, cy + r * 0.4);
-      tableGrad.addColorStop(0, 'rgba(255, 252, 242, 0.52)');
-      tableGrad.addColorStop(0.5, 'rgba(232, 202, 146, 0.2)');
-      tableGrad.addColorStop(1, 'rgba(255, 246, 220, 0.42)');
-      ctx.fillStyle = tableGrad;
-      ctx.beginPath();
-      table.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-      ctx.closePath();
-      ctx.fill();
-
-      // Crisp bright facet edges
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = 'rgba(255, 244, 216, 0.78)';
-      ctx.beginPath();
-      outer.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-      ctx.closePath();
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(255, 252, 242, 0.7)';
-      ctx.beginPath();
-      table.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-      ctx.closePath();
-      ctx.stroke();
-
-      // Specular star glint on top-left bezel
-      const glintPhase = 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(time * 1.1)), 4);
-      const gx = cx - r * 0.4;
-      const gy = cy - r * 0.4;
-      const len = 8 * glintPhase;
-      ctx.strokeStyle = `rgba(255, 252, 245, ${(0.95 * glintPhase).toFixed(3)})`;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(gx - len, gy);
-      ctx.lineTo(gx + len, gy);
-      ctx.moveTo(gx, gy - len);
-      ctx.lineTo(gx, gy + len);
-      ctx.stroke();
-    };
-
-    const drawClinic = (w: number, h: number, time: number) => {
-      ctx.clearRect(0, 0, w, h);
-
-      const g = ctx.createRadialGradient(w * 0.75, h * 0.2, 10, w * 0.7, h * 0.3, w * 0.9);
-      g.addColorStop(0, 'rgba(176, 145, 104, 0.16)');
-      g.addColorStop(1, 'rgba(247, 244, 239, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.lineWidth = 1;
-      for (let k = 0; k < 5; k++) {
-        const alpha = 0.1 + k * 0.03;
-        ctx.strokeStyle = `rgba(124, 96, 60, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        const baseY = h * (0.28 + k * 0.12);
-        for (let x = 0; x <= w; x += 12) {
-          const y =
-            baseY +
-            Math.sin(x * 0.014 + time * 0.65 + k * 0.7) * 14 +
-            Math.cos(x * 0.008 - time * 0.4 + k) * 7;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-    };
-
-    const renderFrame = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (variant === 'jewellery') drawJewellery(rect.width, rect.height, t);
-      else drawClinic(rect.width, rect.height, t);
       if (!reducedMotion) {
         t += 0.016;
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = requestAnimationFrame(render);
       }
     };
 
-    renderFrame();
+    render();
 
     return () => {
       window.removeEventListener('resize', resize);
       if (rafId) cancelAnimationFrame(rafId);
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     };
   }, [variant]);
 
