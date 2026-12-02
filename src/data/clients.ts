@@ -74,7 +74,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     brandName: 'Saimari London',
     eyebrow: 'Aesthetic Clinic',
     city: 'London',
-    district: 'Mayfair · W1',
+    district: 'Knightsbridge · SW1',
     headline: 'Refined Precision, Unhurried Care.',
     subheadline:
       'Doctor\u2011led skin longevity, regenerative injectables, and subtle facial balancing.',
@@ -86,7 +86,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     rating: '4.9',
     reviewCount: 278,
     hours: 'Mon–Sat · 09:30–19:30 GMT',
-    highlights: ['Doctor-Led', 'Natural Results', 'Mayfair W1'],
+    highlights: ['Doctor-Led', 'Natural Results', 'Knightsbridge'],
     offerings: [
       {
         id: 'facial-balance',
@@ -154,7 +154,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     brandName: 'Dona Jewellery Dubai',
     eyebrow: 'Fine Jewellery',
     city: 'Dubai',
-    district: 'Gold Souk · Deira',
+    district: 'Gold & Diamond Park',
     headline: 'Modern Heirloom Gold, Made Personal.',
     subheadline:
       '18k & 21k signature pieces, bridal sets, and bespoke commissions in Dubai.',
@@ -194,7 +194,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     brandName: 'Lumera Clinic Dubai',
     eyebrow: 'Aesthetic Clinic',
     city: 'Dubai',
-    district: 'Jumeirah · DXB',
+    district: 'Business Bay · DXB',
     headline: 'Luminous Skin, Clinical Restraint.',
     subheadline:
       'Physician\u2011led facial aesthetics, laser rejuvenation, and bespoke skin protocols.',
@@ -204,7 +204,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     prefilledInquiry:
       'Hello Lumera Clinic Dubai, I would like to schedule a private aesthetic consultation.',
     hours: 'Daily · 10:00–21:00 GST',
-    highlights: ['DHA Licensed', 'Doctor-Led', 'Jumeirah Suite'],
+    highlights: ['DHA Licensed', 'Doctor-Led', 'Business Bay'],
     offerings: [
       {
         id: 'skin-rejuv',
@@ -232,7 +232,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     brandName: 'Meraki Design Studio',
     eyebrow: 'Interior Architecture',
     city: 'Jaipur',
-    district: 'C\u2011Scheme · JAI',
+    district: 'Vaishali Nagar · JAI',
     headline: 'Timeless Spaces, Grounded in Craft.',
     subheadline:
       'Turnkey luxury residences, bespoke stonework, and architectural interiors in Jaipur.',
@@ -243,7 +243,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
       'Hello Meraki Design Studio, I would like to book an interior architecture consultation.',
     rating: '5.0',
     reviewCount: 121,
-    hours: 'Mon–Sat · 10:30–19:30 IST',
+    hours: 'Mon–Sat · 11:00–18:30 IST',
     highlights: ['Turnkey Design', 'Bespoke Stone', 'Jaipur Studio'],
     offerings: [
       {
