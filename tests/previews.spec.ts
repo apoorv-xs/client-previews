@@ -16,10 +16,15 @@ const ALL_CLIENTS = [
   { slug: 'dona-dubai', name: 'Dona Jewellery Dubai', digits: '971569799649' },
   { slug: 'lumera-dubai', name: 'Lumera Clinic Dubai', digits: '971543115117' },
   { slug: 'meraki-jaipur', name: 'Meraki Design Studio', digits: '918114435230' },
+  { slug: 'sandeep-tejwani', name: 'Sandeep Tejwani Interior Design', digits: '918769814359' },
+  { slug: 'dr-jyoti-jaipur', name: 'Skin Aesthetics by Dr. Jyoti', digits: '919610106040' },
+  { slug: 'sakhi-jaipur', name: 'Sakhi Jaipur', digits: '917976102070' },
+  { slug: 'tatvam-vas', name: 'Tatvam Vas', digits: '918947832863' },
+  { slug: 'garvi-jaipur', name: 'Garvi Interior', digits: '919461147043' },
 ] as const;
 
-test.describe('Client Preview Kit v1.2', () => {
-  test('renders root directory with all 6 clients and navigates', async ({ page }) => {
+test.describe('Client Preview Kit v1.3', () => {
+  test('renders root directory with all 11 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     for (const c of ALL_CLIENTS) {
