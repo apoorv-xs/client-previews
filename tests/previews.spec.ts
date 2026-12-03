@@ -26,10 +26,14 @@ const ALL_CLIENTS = [
   { slug: 'harsh-jewellers-jaipur', name: 'Harsh Jewellers · 925 Silver', digits: '919057977113' },
   { slug: 'brkesiya-jaipur', name: 'Brkesiya Ethnics', digits: '919587228222' },
   { slug: 'brewvana-jaipur', name: 'Brewvana Coffee House', digits: '918690247365' },
+  { slug: 'vansh-dubai', name: 'Vansh Jewellery', digits: '971507782293' },
+  { slug: 'casakraft-dubai', name: 'Casa Kraft Interiors', digits: '971586023677' },
+  { slug: 'ida-dubai', name: 'IDA Interior Design Associates', digits: '916366209335' },
+  { slug: 'seryaana-dubai', name: 'Seryaana Interior Designing', digits: '971527204548' },
 ] as const;
 
-test.describe('Client Preview Kit v1.4', () => {
-  test('renders root directory with all 16 clients and navigates', async ({ page }) => {
+test.describe('Client Preview Kit v1.5', () => {
+  test('renders root directory with all 20 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     for (const c of ALL_CLIENTS) {
