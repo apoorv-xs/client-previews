@@ -30,10 +30,20 @@ const ALL_CLIENTS = [
   { slug: 'casakraft-dubai', name: 'Casa Kraft Interiors', digits: '971586023677' },
   { slug: 'ida-dubai', name: 'IDA Interior Design Associates', digits: '916366209335' },
   { slug: 'seryaana-dubai', name: 'Seryaana Interior Designing', digits: '971527204548' },
+  { slug: 'manoj-shah-jaipur', name: 'Dr. Manoj Shah Dental Care', digits: '917014915508' },
+  { slug: 'jps-jewellers-jaipur', name: 'JPS Jewellers', digits: '918619183650' },
+  { slug: 'velvet-stay-jaipur', name: 'Hotel The Velvet Stay', digits: '918905471209' },
+  { slug: 'dentique-jaipur', name: 'DENTIQUE Dental Clinic', digits: '916375830610' },
+  { slug: 'sm-dental-jaipur', name: 'Sm Dental Studio', digits: '919251120477' },
+  { slug: 'studio-arid-jaipur', name: 'Studio ARID', digits: '919784491190' },
+  { slug: 'kshitij-design-jaipur', name: 'Kshitij Design Studio', digits: '917000943817' },
+  { slug: 'bombay-boutique-jaipur', name: 'Bombay Boutique', digits: '919351473645' },
+  { slug: 'atariyaa-jaipur', name: 'Atariyaa Cafe', digits: '917568975689' },
+  { slug: 'cornerstone-jaipur', name: 'Cafe CornerStone', digits: '917678373659' },
 ] as const;
 
-test.describe('Client Preview Kit v1.5', () => {
-  test('renders root directory with all 20 clients and navigates', async ({ page }) => {
+test.describe('Client Preview Kit v1.6', () => {
+  test('renders root directory with all 30 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     for (const c of ALL_CLIENTS) {
