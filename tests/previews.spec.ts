@@ -42,7 +42,7 @@ const ALL_CLIENTS = [
   { slug: 'cornerstone-jaipur', name: 'Cafe CornerStone', digits: '917678373659' },
 ] as const;
 
-test.describe('Client Preview Kit v1.6', () => {
+test.describe('Client Preview Kit v2.0', () => {
   test('renders root directory with all 30 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
@@ -54,38 +54,54 @@ test.describe('Client Preview Kit v1.6', () => {
     );
     expect(overflow).toBe(false);
     await page.getByRole('link', { name: /Meraki Design Studio/i }).click();
-    await expect(page.getByText('121 client reviews')).toBeVisible();
+    await expect(page.getByText('121 Google Reviews')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   for (const c of ALL_CLIENTS) {
-    test(`${c.slug} passes 375x812 1-screen fit, CTA, and 1280x800 desktop split`, async ({
+    test(`${c.slug} passes v2.0 editorial scroll, images, dynamic WA CTA, and 1280x800 split`, async ({
       page,
     }) => {
       const errors = trackErrors(page);
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(`/#/preview/${c.slug}`);
-      await expect(page.getByText(c.name, { exact: false })).toBeVisible();
+      await expect(page.getByText(c.name, { exact: false }).first()).toBeVisible();
 
-      const metrics = await page.evaluate(() => ({
-        overflowX: document.documentElement.scrollWidth > window.innerWidth,
-        scrollHeight: document.documentElement.scrollHeight,
-      }));
+      const metrics = await page.evaluate(async () => {
+        const imgs = Array.from(document.querySelectorAll('img'));
+        await Promise.all(
+          imgs.map((img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise((res) => {
+                  img.addEventListener('load', res, { once: true });
+                  img.addEventListener('error', res, { once: true });
+                }),
+          ),
+        );
+        return {
+          overflowX: document.documentElement.scrollWidth > window.innerWidth,
+          scrollHeight: document.documentElement.scrollHeight,
+          imgCount: imgs.length,
+          brokenImgs: imgs.filter((i) => i.naturalWidth === 0).length,
+        };
+      });
+
       expect(metrics.overflowX).toBe(false);
-      expect(metrics.scrollHeight).toBeLessThanOrEqual(812);
+      expect(metrics.scrollHeight).toBeGreaterThan(1200);
+      expect(metrics.imgCount).toBeGreaterThanOrEqual(3);
+      expect(metrics.brokenImgs).toBe(0);
 
       const cta = page.locator('a.whatsapp-cta');
       await expect(cta).toBeVisible();
-      await expect(cta).toHaveAttribute(
-        'href',
-        new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`),
-      );
+      const initialHref = await cta.getAttribute('href');
+      expect(initialHref).toMatch(new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`));
 
-      const lastRow = await page.locator('.hairline-row').last().boundingBox();
-      const ctaBar = await page.locator('.sticky-cta-bar').boundingBox();
-      expect(lastRow).not.toBeNull();
-      expect(ctaBar).not.toBeNull();
-      expect(lastRow!.y + lastRow!.height).toBeLessThanOrEqual(ctaBar!.y + 1);
+      // Interactive tab updates WhatsApp URL dynamically
+      const secondTab = page.locator('button.ed-tab-card').nth(1);
+      await secondTab.click();
+      const updatedHref = await cta.getAttribute('href');
+      expect(updatedHref).not.toEqual(initialHref);
 
       // Desktop 1280x800 2-column split check
       await page.setViewportSize({ width: 1280, height: 800 });
