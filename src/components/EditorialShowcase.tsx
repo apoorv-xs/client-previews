@@ -15,6 +15,7 @@ export interface EditorialTheme {
     { src: string; caption: string },
   ];
   sectionTitle: string;
+  detailsKicker: string;
   ratingFallbackLabel: string;
   ctaLabel: string;
 }
@@ -24,10 +25,23 @@ interface Props {
   theme: EditorialTheme;
 }
 
+function formatLocation(city: string, district: string): string {
+  const cleanDistrict = district.replace(/\s*·\s*(JAI|DXB|RAJ)$/i, '').trim();
+  if (cleanDistrict.toLowerCase() === city.toLowerCase()) return city;
+  return `${city} · ${cleanDistrict}`;
+}
+
 export function EditorialShowcase({ client, theme }: Props) {
   const [selected, setSelected] = useState<SignatureOffering>(client.offerings[0]);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const whatsappUrl = buildWhatsAppUrl(client, selected);
+  const locationLabel = formatLocation(client.city, client.district);
+
+  const ownerClaimText =
+    client.city === 'Jaipur'
+      ? `Hi Apoorv, I saw the private preview you built for ${client.brandName} and want to launch it live on our domain (Rs. 15,000 / 48h).`
+      : `Hi Apoorv, I saw the private preview you built for ${client.brandName} and would like to launch it live on our custom domain in 48h.`;
+  const ownerClaimUrl = `https://wa.me/917012945209?text=${encodeURIComponent(ownerClaimText)}`;
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = client.offerings.length;
@@ -60,11 +74,9 @@ export function EditorialShowcase({ client, theme }: Props) {
 
           <header className="ed-topbar">
             <span className="ed-concept-pill">
-              PRIVATE CONCEPT FOR {client.brandName.toUpperCase()}
+              CONCEPT &middot; {client.brandName.toUpperCase()}
             </span>
-            <span className="ed-location-pill">
-              {client.city} &middot; {client.district}
-            </span>
+            <span className="ed-location-pill">{locationLabel}</span>
           </header>
 
           <div className="ed-hero-content">
@@ -91,7 +103,7 @@ export function EditorialShowcase({ client, theme }: Props) {
           </div>
         </section>
 
-        {/* Sections 2 - 4: Interactive Widget, Curated Gallery, Standards */}
+        {/* Sections 2 - 4: Interactive Widget, Curated Gallery, Standards & Claim */}
         <main id="ed-curated" className="ed-body editorial-col-right">
           {/* Section 2: Interactive Touch Selector */}
           <section className="ed-section" aria-label={theme.sectionTitle}>
@@ -103,11 +115,7 @@ export function EditorialShowcase({ client, theme }: Props) {
               </p>
             </div>
 
-            <div
-              className="ed-tabs"
-              role="radiogroup"
-              aria-label={theme.sectionTitle}
-            >
+            <div className="ed-tabs" role="radiogroup" aria-label={theme.sectionTitle}>
               {client.offerings.map((item, index) => {
                 const isSelected = item.id === selected.id;
                 return (
@@ -138,7 +146,9 @@ export function EditorialShowcase({ client, theme }: Props) {
             <div className="ed-inquiry-preview">
               <span className="ed-inquiry-label">Prefilled WhatsApp Inquiry</span>
               <p className="ed-inquiry-text">
-                &ldquo;{client.prefilledInquiry} ({selected.title})&rdquo;
+                &ldquo;
+                {selected.whatsappText ?? `${client.prefilledInquiry} (${selected.title})`}
+                &rdquo;
               </p>
             </div>
           </section>
@@ -166,10 +176,10 @@ export function EditorialShowcase({ client, theme }: Props) {
             </div>
           </section>
 
-          {/* Section 4: Highlights, Hours & Studio Footnote */}
-          <section className="ed-section ed-standards-section" aria-label="Standards and Hours">
+          {/* Section 4: Vertical Details & Owner-Claim Card */}
+          <section className="ed-section ed-standards-section" aria-label="Details and Hours">
             <div className="ed-section-head">
-              <span className="ed-section-kicker">03 // ATELIER DETAILS</span>
+              <span className="ed-section-kicker">03 // {theme.detailsKicker}</span>
               <h2 className="ed-section-title">{client.brandName}</h2>
             </div>
 
@@ -184,9 +194,7 @@ export function EditorialShowcase({ client, theme }: Props) {
             <div className="ed-info-box">
               <div>
                 <span className="ed-info-label">Location</span>
-                <p className="ed-info-val">
-                  {client.district}, {client.city}
-                </p>
+                <p className="ed-info-val">{locationLabel}</p>
               </div>
               <div>
                 <span className="ed-info-label">Hours</span>
@@ -197,12 +205,29 @@ export function EditorialShowcase({ client, theme }: Props) {
                 <p className="ed-info-val">{client.displayPhone}</p>
               </div>
             </div>
+
+            <aside className="ed-claim-card" aria-label="Claim this concept">
+              <span className="ed-claim-kicker">CLAIM THIS CONCEPT</span>
+              <p className="ed-claim-copy">
+                {client.city === 'Jaipur'
+                  ? `Private preview built for ${client.brandName}. Launch live on your domain with your real photos & 1-tap WhatsApp booking in 48 hours: Rs. 15,000 one-time, zero monthly fees.`
+                  : `Private preview built for ${client.brandName}. Launch live on your custom domain with your real photos & 1-tap WhatsApp booking in 48 hours.`}
+              </p>
+              <a
+                href={ownerClaimUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ed-claim-btn"
+              >
+                Launch This Site in 48h &rarr;
+              </a>
+            </aside>
           </section>
         </main>
       </div>
 
       {/* Sticky Bottom Glassmorphic WhatsApp CTA Bar */}
-      <div className="sticky-cta-bar ed-sticky-bar">
+      <div className="ed-sticky-bar">
         <div className="ed-sticky-meta">
           <span className="ed-sticky-brand">{client.brandName}</span>
           <span className="ed-sticky-selected">{selected.title}</span>
@@ -211,9 +236,10 @@ export function EditorialShowcase({ client, theme }: Props) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="whatsapp-cta ed-wa-btn"
+          className="ed-wa-btn"
         >
-          {theme.ctaLabel}
+          <span className="ed-live-dot" aria-hidden="true" />
+          <span>{theme.ctaLabel}</span>
         </a>
       </div>
     </div>

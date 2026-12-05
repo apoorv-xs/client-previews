@@ -5,8 +5,9 @@ interface Props {
   client: ClientPreviewConfig;
 }
 
-const HOSPITALITY_SLUGS = new Set([
-  'velvet-stay-jaipur',
+const HOTEL_SLUGS = new Set(['velvet-stay-jaipur']);
+
+const CAFE_SLUGS = new Set([
   'atariyaa-jaipur',
   'cornerstone-jaipur',
   'messy-door-jaipur',
@@ -14,26 +15,51 @@ const HOSPITALITY_SLUGS = new Set([
   'brewvana-jaipur',
 ]);
 
-export function InteriorPreview({ client }: Props) {
-  const isHospitality = HOSPITALITY_SLUGS.has(client.slug);
-  const theme: EditorialTheme = {
-    shellClass: isHospitality ? 'ed-theme-hospitality' : 'ed-theme-interior',
-    canvasVariant: 'interior',
-    heroImage: isHospitality ? './photos/cafe-hero.webp' : './photos/interior-hero.webp',
-    galleryImages: [
-      {
-        src: './photos/interior-detail-1.webp',
-        caption: isHospitality ? 'Warm Evening Lounge' : 'Bespoke Limewash & Stone',
-      },
-      {
-        src: './photos/interior-detail-2.webp',
-        caption: isHospitality ? 'Direct Table & Suite Desk' : 'Turnkey Material Palette',
-      },
-    ],
-    sectionTitle: isHospitality ? 'Reservations & Spaces' : 'Spaces & Scope',
-    ratingFallbackLabel: isHospitality ? 'Direct Booking' : 'Turnkey Studio',
-    ctaLabel: isHospitality ? 'Reserve on WhatsApp' : 'Book Studio Call',
-  };
+const HOTEL_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-hospitality',
+  canvasVariant: 'interior',
+  heroImage: './photos/hotel-hero.webp',
+  galleryImages: [
+    { src: './photos/hotel-detail-1.webp', caption: 'Private Reception & Lounge' },
+    { src: './photos/hotel-detail-2.webp', caption: 'Curated Boutique Suites' },
+  ],
+  sectionTitle: 'Suites & Direct Stays',
+  detailsKicker: 'PROPERTY DETAILS',
+  ratingFallbackLabel: 'Direct Booking',
+  ctaLabel: 'Book Direct on WhatsApp',
+};
 
+const CAFE_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-hospitality',
+  canvasVariant: 'interior',
+  heroImage: './photos/cafe-hero.webp',
+  galleryImages: [
+    { src: './photos/cafe-detail-1.webp', caption: 'Single-Origin Pour & Latte' },
+    { src: './photos/cafe-detail-2.webp', caption: 'Freshly Baked & Plates' },
+  ],
+  sectionTitle: 'Reservations & Menu',
+  detailsKicker: 'CAFE & HOURS',
+  ratingFallbackLabel: 'Direct Table',
+  ctaLabel: 'Reserve on WhatsApp',
+};
+
+const INTERIOR_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-interior',
+  canvasVariant: 'interior',
+  heroImage: './photos/interior-hero.webp',
+  galleryImages: [
+    { src: './photos/interior-detail-1.webp', caption: 'Bespoke Wood & Stone' },
+    { src: './photos/interior-detail-2.webp', caption: 'Architectural Courtyard Craft' },
+  ],
+  sectionTitle: 'Spaces & Scope',
+  detailsKicker: 'ATELIER DETAILS',
+  ratingFallbackLabel: 'Turnkey Studio',
+  ctaLabel: 'Book Studio Call',
+};
+
+export function InteriorPreview({ client }: Props) {
+  let theme = INTERIOR_THEME;
+  if (HOTEL_SLUGS.has(client.slug)) theme = HOTEL_THEME;
+  else if (CAFE_SLUGS.has(client.slug)) theme = CAFE_THEME;
   return <EditorialShowcase client={client} theme={theme} />;
 }

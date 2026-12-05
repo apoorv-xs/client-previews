@@ -38,11 +38,11 @@ const ALL_CLIENTS = [
   { slug: 'studio-arid-jaipur', name: 'Studio ARID', digits: '919784491190' },
   { slug: 'kshitij-design-jaipur', name: 'Kshitij Design Studio', digits: '917000943817' },
   { slug: 'bombay-boutique-jaipur', name: 'Bombay Boutique', digits: '919351473645' },
-  { slug: 'atariyaa-jaipur', name: 'Atariyaa Cafe', digits: '917568975689' },
+  { slug: 'atariyaa-jaipur', name: 'Atariyaa Cafe', digits: '917568475684' },
   { slug: 'cornerstone-jaipur', name: 'Cafe CornerStone', digits: '917678373659' },
 ] as const;
 
-test.describe('Client Preview Kit v2.0', () => {
+test.describe('Client Preview Kit v2.1', () => {
   test('renders root directory with all 30 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
@@ -59,7 +59,7 @@ test.describe('Client Preview Kit v2.0', () => {
   });
 
   for (const c of ALL_CLIENTS) {
-    test(`${c.slug} passes v2.0 editorial scroll, images, dynamic WA CTA, and 1280x800 split`, async ({
+    test(`${c.slug} passes v2.1 editorial scroll, unique images, zero overlap, dynamic WA CTA, and 1280x800 split`, async ({
       page,
     }) => {
       const errors = trackErrors(page);
@@ -84,6 +84,7 @@ test.describe('Client Preview Kit v2.0', () => {
           scrollHeight: document.documentElement.scrollHeight,
           imgCount: imgs.length,
           brokenImgs: imgs.filter((i) => i.naturalWidth === 0).length,
+          imgSrcs: imgs.map((i) => i.getAttribute('src')),
         };
       });
 
@@ -91,8 +92,20 @@ test.describe('Client Preview Kit v2.0', () => {
       expect(metrics.scrollHeight).toBeGreaterThan(1200);
       expect(metrics.imgCount).toBeGreaterThanOrEqual(3);
       expect(metrics.brokenImgs).toBe(0);
+      // Assert unique non-duplicate photos per preview
+      expect(new Set(metrics.imgSrcs).size).toBe(metrics.imgSrcs.length);
 
-      const cta = page.locator('a.whatsapp-cta');
+      // Assert zero hero/sticky overlap at scrollY=0
+      const scrollCueBox = await page.locator('.ed-scroll-cue').boundingBox();
+      const stickyBarBox = await page.locator('.ed-sticky-bar').boundingBox();
+      const stickyMetaBox = await page.locator('.ed-sticky-meta').boundingBox();
+      expect(scrollCueBox).not.toBeNull();
+      expect(stickyBarBox).not.toBeNull();
+      expect(stickyMetaBox).not.toBeNull();
+      expect(stickyMetaBox!.width).toBeGreaterThan(40);
+      expect(scrollCueBox!.y + scrollCueBox!.height).toBeLessThanOrEqual(stickyBarBox!.y + 2);
+
+      const cta = page.locator('a.ed-wa-btn');
       await expect(cta).toBeVisible();
       const initialHref = await cta.getAttribute('href');
       expect(initialHref).toMatch(new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`));

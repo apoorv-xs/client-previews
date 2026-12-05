@@ -10,10 +10,11 @@ const CLINIC_THEME: EditorialTheme = {
   canvasVariant: 'clinic',
   heroImage: './photos/clinic-hero.webp',
   galleryImages: [
-    { src: './photos/clinic-detail-1.webp', caption: 'Private Consultation Suite' },
-    { src: './photos/clinic-detail-2.webp', caption: 'Travertine & Brass Reception' },
+    { src: './photos/clinic-detail-1.webp', caption: 'Modern Treatment Suite' },
+    { src: './photos/clinic-detail-2.webp', caption: 'Clinical Precision & Care' },
   ],
   sectionTitle: 'Consultation Focus',
+  detailsKicker: 'CLINIC DETAILS',
   ratingFallbackLabel: 'Doctor-Led Practice',
   ctaLabel: 'Book on WhatsApp',
 };
