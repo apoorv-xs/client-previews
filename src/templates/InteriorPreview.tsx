@@ -5,7 +5,9 @@ interface Props {
   client: ClientPreviewConfig;
 }
 
-const HOTEL_SLUGS = new Set(['velvet-stay-jaipur']);
+const HOTEL_SLUGS = new Set(['velvet-stay-jaipur', 'bcanti-varkala-3d-resort']);
+
+const SAAS_SLUGS = new Set(['techstas-3d-saas-hero']);
 
 const CAFE_SLUGS = new Set([
   'atariyaa-jaipur',
@@ -57,9 +59,24 @@ const INTERIOR_THEME: EditorialTheme = {
   ctaLabel: 'Book Studio Call',
 };
 
+const SAAS_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-interior',
+  canvasVariant: 'interior',
+  heroImage: './photos/interior-hero.webp',
+  galleryImages: [
+    { src: './photos/interior-detail-1.webp', caption: 'Modular Cloud & ERP Topology' },
+    { src: './photos/interior-detail-2.webp', caption: 'Technopark Delivery Hub' },
+  ],
+  sectionTitle: 'AI & SaaS Capabilities',
+  detailsKicker: 'ENGINEERING STUDIO',
+  ratingFallbackLabel: '60 FPS Interactive',
+  ctaLabel: 'Book Demo on WhatsApp',
+};
+
 export function InteriorPreview({ client }: Props) {
   let theme = INTERIOR_THEME;
   if (HOTEL_SLUGS.has(client.slug)) theme = HOTEL_THEME;
+  else if (SAAS_SLUGS.has(client.slug)) theme = SAAS_THEME;
   else if (CAFE_SLUGS.has(client.slug)) theme = CAFE_THEME;
   return <EditorialShowcase client={client} theme={theme} />;
 }

@@ -10,6 +10,7 @@ const COUTURE_SLUGS = new Set([
   'sakhi-jaipur',
   'tatvam-vas',
   'brkesiya-jaipur',
+  'southloom-3d-kasavu-showcase',
 ]);
 
 const JEWELLERY_THEME: EditorialTheme = {

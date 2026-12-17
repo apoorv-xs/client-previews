@@ -1,0 +1,121 @@
+{
+  "campaign": "TVM_WEEK1_CLUSTER_DEC_18_24",
+  "generated_at": "2026-12-17",
+  "targets": [
+    {
+      "category": "Luxury Dental / Derm",
+      "name": "Prodent Advanced Dental Care",
+      "location": "Kowdiar, Thiruvananthapuram",
+      "url": "https://prodentdentalcentre.com/",
+      "contact": {
+        "email": "prodentadvancedcare@gmail.com",
+        "phone": "+91 80782 10173"
+      },
+      "audit": {
+        "ttfb_ms": 1861,
+        "html_kb": 193.1,
+        "img_count": 88,
+        "script_count": 39,
+        "friction": "Heavy 39-script / 88-image payload with 1.86s TTFB; generic clinic template lacks interactive 3D smile/aligner visualization."
+      },
+      "preview_spec": {
+        "slug": "prodent-kowdiar-3d-smile",
+        "concept": "Interactive 60 FPS 3D aligner & smile-design showcase + sub-second mobile booking funnel",
+        "budget_fps": 60,
+        "deliverables": ["Interactive 3D tooth/aligner orbit preview", "One-tap WhatsApp/slot booking", "Compressed WebP/GLB <2MB"]
+      }
+    },
+    {
+      "category": "Architecture / Interior Studio",
+      "name": "Srijit Srinivas Architects",
+      "location": "Kowdiar, Thiruvananthapuram",
+      "url": "https://www.srijitsrinivas.com/",
+      "contact": {
+        "email": "info@srijitsrinivas.com",
+        "phone": "+91 94470 92404"
+      },
+      "audit": {
+        "ttfb_ms": 1769,
+        "html_kb": 292.9,
+        "img_count_ssr": 0,
+        "script_count": 11,
+        "friction": "292.9 KB Wix client-rendered shell with empty SSR <title> and 0 SSR images; no WhatsApp consultation link or interactive 3D spatial walkthrough."
+      },
+      "preview_spec": {
+        "slug": "srijit-srinivas-spatial-arch",
+        "concept": "Bespoke 3D architectural massing & tropical-modernist lighting walkthrough for flagship residences",
+        "budget_fps": 60,
+        "deliverables": ["Interactive exterior/courtyard 3D camera tour", "Time-of-day sun/shadow slider", "Direct WhatsApp/project brief intake"]
+      }
+    },
+    {
+      "category": "Boutique Beach / Ayurveda Resort",
+      "name": "B'Canti Boutique Beach Resort & Ayurveda Ashram",
+      "location": "Varkala, Thiruvananthapuram District",
+      "url": "https://bcantibeachresort.com/",
+      "contact": {
+        "email": "info@bcantibeachresort.com, sales@bcantibeachresort.com",
+        "phone": "+91 9846445000"
+      },
+      "audit": {
+        "ttfb_ms": 2728,
+        "html_kb": 40.3,
+        "img_count": 38,
+        "script_count": 33,
+        "friction": "2.73s TTFB on mobile, 33 scripts, no direct WhatsApp concierge link, no interactive 3D cliffside/villa tour."
+      },
+      "preview_spec": {
+        "slug": "bcanti-varkala-3d-resort",
+        "concept": "Interactive 3D coastal villa & Ayurveda retreat explorer with instant WhatsApp reservation",
+        "budget_fps": 60,
+        "deliverables": ["Interactive villa/cliffside 3D scene", "Mobile-first <1s edge-cached landing", "One-tap WhatsApp & date-picker booking"]
+      }
+    },
+    {
+      "category": "Mid-Size IT / SaaS Firm",
+      "name": "Techstas Global Innovations Pvt. Ltd.",
+      "location": "Thejaswini Building, Technopark, Thiruvananthapuram",
+      "url": "https://techstas.com/",
+      "contact": {
+        "email": "serviceenquiry@techstas.com",
+        "phone": "+91 75111 05995"
+      },
+      "audit": {
+        "ttfb_ms": 1632,
+        "html_kb": 269.3,
+        "img_count": 109,
+        "script_count": 4,
+        "friction": "1.63s TTFB and 109 homepage images without interactive 3D product/architecture storytelling for ERP/AI SaaS buyers."
+      },
+      "preview_spec": {
+        "slug": "techstas-3d-saas-hero",
+        "concept": "Interactive 3D AI/ERP data-topology hero replacing static 109-image bloat",
+        "budget_fps": 60,
+        "deliverables": ["60 FPS WebGL/TSL topology hero", "Interactive SaaS module switcher", "Demo request conversion flow"]
+      }
+    },
+    {
+      "category": "Jewellery / Handloom D2C Brand",
+      "name": "Southloom (sister brand: Gems of South)",
+      "location": "Kowdiar-Kuravankonam, Thiruvananthapuram",
+      "url": "https://southloom.com/",
+      "contact": {
+        "email": "southloom@gmail.com",
+        "phone": "storefront contact on site"
+      },
+      "audit": {
+        "ttfb_ms": 942,
+        "html_kb": 292.4,
+        "img_count": 1,
+        "script_count": 42,
+        "friction": "42 storefront scripts (~292 KB HTML) with no WhatsApp styling concierge and no interactive 3D fabric/kasavu weave or jewellery viewer."
+      },
+      "preview_spec": {
+        "slug": "southloom-3d-kasavu-showcase",
+        "concept": "Interactive 3D Kasavu drape & metallic zari sheen inspector (plus Gems of South 3D jewellery orbit)",
+        "budget_fps": 60,
+        "deliverables": ["PBR silk/zari fabric & jewellery 3D viewer", "Zero-lag mobile PDP embed", "WhatsApp bespoke order CTA"]
+      }
+    }
+  ]
+}

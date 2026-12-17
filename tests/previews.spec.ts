@@ -40,10 +40,15 @@ const ALL_CLIENTS = [
   { slug: 'bombay-boutique-jaipur', name: 'Bombay Boutique', digits: '919351473645' },
   { slug: 'atariyaa-jaipur', name: 'Atariyaa Cafe', digits: '917568475684' },
   { slug: 'cornerstone-jaipur', name: 'Cafe CornerStone', digits: '917678373659' },
+  { slug: 'prodent-kowdiar-3d-smile', name: 'Prodent Advanced Dental Care', digits: '918078210173' },
+  { slug: 'srijit-srinivas-spatial-arch', name: 'Srijit Srinivas Architects', digits: '919447092404' },
+  { slug: 'bcanti-varkala-3d-resort', name: "B'Canti Boutique Beach Resort", digits: '919846445000' },
+  { slug: 'techstas-3d-saas-hero', name: 'Techstas Global Innovations', digits: '917511105995' },
+  { slug: 'southloom-3d-kasavu-showcase', name: 'Southloom · Gems of South', digits: '917012945209' },
 ] as const;
 
 test.describe('Client Preview Kit v2.1', () => {
-  test('renders root directory with all 30 clients and navigates', async ({ page }) => {
+  test('renders root directory with all 35 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     for (const c of ALL_CLIENTS) {
@@ -135,4 +140,40 @@ test.describe('Client Preview Kit v2.1', () => {
     await expect(page.getByRole('link', { name: /Flawless Diamonds Dubai/i })).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+  const TVM_SLUGS = [
+    'prodent-kowdiar-3d-smile',
+    'srijit-srinivas-spatial-arch',
+    'bcanti-varkala-3d-resort',
+    'techstas-3d-saas-hero',
+    'southloom-3d-kasavu-showcase',
+  ] as const;
+
+  for (const slug of TVM_SLUGS) {
+    test(`${slug} passes 1440px desktop & 390px mobile zero-error/overflow craft gate`, async ({
+      page,
+    }) => {
+      const errors = trackErrors(page);
+      const failedRequests: string[] = [];
+      page.on('requestfailed', (req) => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
+      page.on('response', (res) => {
+        if (res.status() >= 400) failedRequests.push(`${res.url()} (${res.status()})`);
+      });
+
+      for (const vp of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 },
+      ]) {
+        await page.setViewportSize(vp);
+        await page.goto(`/#/preview/${slug}`, { waitUntil: 'networkidle' });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        );
+        expect(overflow).toBe(false);
+      }
+
+      expect(failedRequests).toEqual([]);
+      expect(errors).toEqual([]);
+    });
+  }
 });
