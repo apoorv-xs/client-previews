@@ -74,7 +74,7 @@ export function EditorialShowcase({ client, theme }: Props) {
 
           <header className="ed-topbar">
             <span className="ed-concept-pill">
-              CONCEPT &middot; {client.brandName.toUpperCase()}
+              Preview &middot; {client.stickyLabel ?? client.brandName}
             </span>
             <span className="ed-location-pill">{locationLabel}</span>
           </header>
@@ -108,7 +108,6 @@ export function EditorialShowcase({ client, theme }: Props) {
           {/* Section 2: Interactive Touch Selector */}
           <section className="ed-section" aria-label={theme.sectionTitle}>
             <div className="ed-section-head">
-              <span className="ed-section-kicker">01 // TAILORED EXPERIENCE</span>
               <h2 className="ed-section-title">{theme.sectionTitle}</h2>
               <p className="ed-section-note">
                 Select an option below to customize your WhatsApp inquiry.
@@ -156,7 +155,6 @@ export function EditorialShowcase({ client, theme }: Props) {
           {/* Section 3: 2-Column Curated Visual Gallery */}
           <section className="ed-section" aria-label="Curated Visual Gallery">
             <div className="ed-section-head">
-              <span className="ed-section-kicker">02 // MATERIAL &amp; ATMOSPHERE</span>
               <h2 className="ed-section-title">Curated Details</h2>
             </div>
 
@@ -179,7 +177,6 @@ export function EditorialShowcase({ client, theme }: Props) {
           {/* Section 4: Vertical Details & Owner-Claim Card */}
           <section className="ed-section ed-standards-section" aria-label="Details and Hours">
             <div className="ed-section-head">
-              <span className="ed-section-kicker">03 // {theme.detailsKicker}</span>
               <h2 className="ed-section-title">{client.brandName}</h2>
             </div>
 
@@ -207,7 +204,7 @@ export function EditorialShowcase({ client, theme }: Props) {
             </div>
 
             <aside className="ed-claim-card" aria-label="Claim this concept">
-              <span className="ed-claim-kicker">CLAIM THIS CONCEPT</span>
+              <span className="ed-claim-kicker">Launch this preview</span>
               <p className="ed-claim-copy">
                 {client.city === 'Jaipur'
                   ? `Private preview built for ${client.brandName}. Launch live on your domain with your real photos & 1-tap WhatsApp booking in 48 hours: Rs. 15,000 one-time, zero monthly fees.`
@@ -229,7 +226,7 @@ export function EditorialShowcase({ client, theme }: Props) {
       {/* Sticky Bottom Glassmorphic WhatsApp CTA Bar */}
       <div className="ed-sticky-bar">
         <div className="ed-sticky-meta">
-          <span className="ed-sticky-brand">{client.brandName}</span>
+          <span className="ed-sticky-brand">{client.stickyLabel ?? client.brandName}</span>
           <span className="ed-sticky-selected">{selected.title}</span>
         </div>
         <a
@@ -238,7 +235,6 @@ export function EditorialShowcase({ client, theme }: Props) {
           rel="noopener noreferrer"
           className="ed-wa-btn"
         >
-          <span className="ed-live-dot" aria-hidden="true" />
           <span>{theme.ctaLabel}</span>
         </a>
       </div>

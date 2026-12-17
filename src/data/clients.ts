@@ -12,6 +12,7 @@ export interface ClientPreviewConfig {
   slug: string;
   category: ClientCategory;
   brandName: string;
+  stickyLabel?: string;
   eyebrow: string;
   city: string;
   district: string;
@@ -1256,6 +1257,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     slug: 'prodent-kowdiar-3d-smile',
     category: 'clinic',
     brandName: 'Prodent Advanced Dental Care',
+    stickyLabel: 'Prodent Dental',
     eyebrow: 'Luxury Dental Studio',
     city: 'Thiruvananthapuram',
     district: 'Kowdiar',
@@ -1297,6 +1299,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     slug: 'srijit-srinivas-spatial-arch',
     category: 'interior',
     brandName: 'Srijit Srinivas Architects',
+    stickyLabel: 'Srijit Srinivas',
     eyebrow: 'Architecture Studio',
     city: 'Thiruvananthapuram',
     district: 'Kowdiar',
@@ -1338,6 +1341,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     slug: 'bcanti-varkala-3d-resort',
     category: 'interior',
     brandName: "B'Canti Boutique Beach Resort",
+    stickyLabel: "B'Canti Varkala",
     eyebrow: 'Coastal & Ayurveda Retreat',
     city: 'Thiruvananthapuram',
     district: 'Varkala Cliff',
@@ -1379,6 +1383,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     slug: 'techstas-3d-saas-hero',
     category: 'interior',
     brandName: 'Techstas Global Innovations',
+    stickyLabel: 'Techstas AI',
     eyebrow: 'AI & ERP Engineering',
     city: 'Thiruvananthapuram',
     district: 'Thejaswini · Technopark',
@@ -1420,6 +1425,7 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     slug: 'southloom-3d-kasavu-showcase',
     category: 'jewellery',
     brandName: 'Southloom · Gems of South',
+    stickyLabel: 'Southloom · Gems',
     eyebrow: 'Handloom & Heritage Jewellery',
     city: 'Thiruvananthapuram',
     district: 'Kowdiar · Kuravankonam',
@@ -1427,10 +1433,10 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     subheadline:
       'Authentic Kerala handloom sarees, zari weaves, and companion Gems of South pairings.',
     phone: '+917012945209',
-    displayPhone: '+91 70129 45209',
+    displayPhone: 'southloom@gmail.com',
     whatsappDigits: '917012945209',
     prefilledInquiry:
-      'Hello Southloom Kowdiar, I would like styling assistance for Kerala Kasavu handloom and jewellery pairings.',
+      'Hello Southloom Kowdiar (southloom@gmail.com), I would like styling assistance for Kerala Kasavu handloom and jewellery pairings.',
     hours: 'Mon–Sun · 10:00–20:30 IST',
     highlights: ['Kowdiar Flagship', 'Pure Kasavu', 'Gems of South'],
     offerings: [

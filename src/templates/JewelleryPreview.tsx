@@ -10,8 +10,9 @@ const COUTURE_SLUGS = new Set([
   'sakhi-jaipur',
   'tatvam-vas',
   'brkesiya-jaipur',
-  'southloom-3d-kasavu-showcase',
 ]);
+
+const SOUTHLOOM_SLUGS = new Set(['southloom-3d-kasavu-showcase']);
 
 const JEWELLERY_THEME: EditorialTheme = {
   shellClass: 'ed-theme-jewellery',
@@ -41,7 +42,25 @@ const COUTURE_THEME: EditorialTheme = {
   ctaLabel: 'Book Fitting on WhatsApp',
 };
 
+const SOUTHLOOM_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-couture',
+  canvasVariant: 'jewellery',
+  heroImage: './photos/southloom-hero.webp',
+  galleryImages: [
+    { src: './photos/jewellery-detail-1.webp', caption: 'Gems of South Temple Craft' },
+    { src: './photos/couture-detail-2.webp', caption: 'Heirloom Zari & Silk Weaves' },
+  ],
+  sectionTitle: 'Kasavu & Heritage Pairings',
+  detailsKicker: 'Flagship details',
+  ratingFallbackLabel: 'Styling Concierge',
+  ctaLabel: 'WhatsApp Concierge',
+};
+
 export function JewelleryPreview({ client }: Props) {
-  const theme = COUTURE_SLUGS.has(client.slug) ? COUTURE_THEME : JEWELLERY_THEME;
+  const theme = SOUTHLOOM_SLUGS.has(client.slug)
+    ? SOUTHLOOM_THEME
+    : COUTURE_SLUGS.has(client.slug)
+      ? COUTURE_THEME
+      : JEWELLERY_THEME;
   return <EditorialShowcase client={client} theme={theme} />;
 }

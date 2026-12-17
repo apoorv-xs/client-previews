@@ -5,7 +5,11 @@ interface Props {
   client: ClientPreviewConfig;
 }
 
-const HOTEL_SLUGS = new Set(['velvet-stay-jaipur', 'bcanti-varkala-3d-resort']);
+const HOTEL_SLUGS = new Set(['velvet-stay-jaipur']);
+
+const BCANTI_SLUGS = new Set(['bcanti-varkala-3d-resort']);
+
+const SRIJIT_SLUGS = new Set(['srijit-srinivas-spatial-arch']);
 
 const SAAS_SLUGS = new Set(['techstas-3d-saas-hero']);
 
@@ -59,23 +63,53 @@ const INTERIOR_THEME: EditorialTheme = {
   ctaLabel: 'Book Studio Call',
 };
 
+const BCANTI_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-hospitality',
+  canvasVariant: 'interior',
+  heroImage: './photos/bcanti-hero.webp',
+  galleryImages: [
+    { src: './photos/hotel-detail-1.webp', caption: 'Cliffside Lounge & Reception' },
+    { src: './photos/hotel-detail-2.webp', caption: 'Coastal Suites & Ayurveda Sanctuary' },
+  ],
+  sectionTitle: 'Suites & Direct Stays',
+  detailsKicker: 'Property details',
+  ratingFallbackLabel: 'Direct Booking',
+  ctaLabel: 'Book Direct on WhatsApp',
+};
+
+const SRIJIT_THEME: EditorialTheme = {
+  shellClass: 'ed-theme-interior',
+  canvasVariant: 'interior',
+  heroImage: './photos/srijit-srinivas-hero.webp',
+  galleryImages: [
+    { src: './photos/interior-detail-1.webp', caption: 'Laterite, Teakwood & Natural Light' },
+    { src: './photos/interior-detail-2.webp', caption: 'Courtyard Spatial Craft' },
+  ],
+  sectionTitle: 'Spaces & Scope',
+  detailsKicker: 'Studio details',
+  ratingFallbackLabel: 'Turnkey Studio',
+  ctaLabel: 'Book Studio Call',
+};
+
 const SAAS_THEME: EditorialTheme = {
   shellClass: 'ed-theme-interior',
   canvasVariant: 'interior',
-  heroImage: './photos/interior-hero.webp',
+  heroImage: './photos/techstas-hero.webp',
   galleryImages: [
     { src: './photos/interior-detail-1.webp', caption: 'Modular Cloud & ERP Topology' },
     { src: './photos/interior-detail-2.webp', caption: 'Technopark Delivery Hub' },
   ],
   sectionTitle: 'AI & SaaS Capabilities',
-  detailsKicker: 'ENGINEERING STUDIO',
+  detailsKicker: 'Engineering studio',
   ratingFallbackLabel: '60 FPS Interactive',
   ctaLabel: 'Book Demo on WhatsApp',
 };
 
 export function InteriorPreview({ client }: Props) {
   let theme = INTERIOR_THEME;
-  if (HOTEL_SLUGS.has(client.slug)) theme = HOTEL_THEME;
+  if (BCANTI_SLUGS.has(client.slug)) theme = BCANTI_THEME;
+  else if (SRIJIT_SLUGS.has(client.slug)) theme = SRIJIT_THEME;
+  else if (HOTEL_SLUGS.has(client.slug)) theme = HOTEL_THEME;
   else if (SAAS_SLUGS.has(client.slug)) theme = SAAS_THEME;
   else if (CAFE_SLUGS.has(client.slug)) theme = CAFE_THEME;
   return <EditorialShowcase client={client} theme={theme} />;
