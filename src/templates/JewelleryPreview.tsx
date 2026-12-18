@@ -48,12 +48,13 @@ const SOUTHLOOM_THEME: EditorialTheme = {
   heroImage: './photos/southloom-hero.webp',
   galleryImages: [
     { src: './photos/jewellery-detail-1.webp', caption: 'Gems of South Temple Craft' },
-    { src: './photos/couture-detail-2.webp', caption: 'Heirloom Zari & Silk Weaves' },
+    { src: './photos/southloom-detail-2.webp', caption: 'Heirloom Zari & Silk Weaves' },
   ],
   sectionTitle: 'Kasavu & Heritage Pairings',
   detailsKicker: 'Flagship details',
   ratingFallbackLabel: 'Styling Concierge',
-  ctaLabel: 'WhatsApp Concierge',
+  ctaLabel: 'Email Concierge',
+  clientEmail: 'southloom@gmail.com',
 };
 
 export function JewelleryPreview({ client }: Props) {

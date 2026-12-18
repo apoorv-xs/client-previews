@@ -18,6 +18,7 @@ export interface EditorialTheme {
   detailsKicker: string;
   ratingFallbackLabel: string;
   ctaLabel: string;
+  clientEmail?: string;
 }
 
 interface Props {
@@ -34,7 +35,11 @@ function formatLocation(city: string, district: string): string {
 export function EditorialShowcase({ client, theme }: Props) {
   const [selected, setSelected] = useState<SignatureOffering>(client.offerings[0]);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const whatsappUrl = buildWhatsAppUrl(client, selected);
+  const inquiryBody =
+    selected.whatsappText ?? `${client.prefilledInquiry} (${selected.title})`;
+  const ctaUrl = theme.clientEmail
+    ? `mailto:${theme.clientEmail}?subject=${encodeURIComponent(`${client.brandName} — ${selected.title}`)}&body=${encodeURIComponent(inquiryBody)}`
+    : buildWhatsAppUrl(client, selected);
   const locationLabel = formatLocation(client.city, client.district);
 
   const ownerClaimText =
@@ -97,9 +102,16 @@ export function EditorialShowcase({ client, theme }: Props) {
             <h1 className="ed-headline">{client.headline}</h1>
             <p className="ed-subheadline">{client.subheadline}</p>
 
-            <a href="#ed-curated" className="ed-scroll-cue">
+            <button
+              type="button"
+              className="ed-scroll-cue"
+              style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
+              onClick={() => {
+                document.getElementById('ed-curated')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               Scroll to Explore &darr;
-            </a>
+            </button>
           </div>
         </section>
 
@@ -230,9 +242,9 @@ export function EditorialShowcase({ client, theme }: Props) {
           <span className="ed-sticky-selected">{selected.title}</span>
         </div>
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={ctaUrl}
+          target={theme.clientEmail ? undefined : '_blank'}
+          rel={theme.clientEmail ? undefined : 'noopener noreferrer'}
           className="ed-wa-btn"
         >
           <span>{theme.ctaLabel}</span>

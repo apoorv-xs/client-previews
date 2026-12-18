@@ -96,8 +96,8 @@ const SAAS_THEME: EditorialTheme = {
   canvasVariant: 'interior',
   heroImage: './photos/techstas-hero.webp',
   galleryImages: [
-    { src: './photos/interior-detail-1.webp', caption: 'Modular Cloud & ERP Topology' },
-    { src: './photos/interior-detail-2.webp', caption: 'Technopark Delivery Hub' },
+    { src: './photos/techstas-detail-1.webp', caption: 'Modular Cloud & ERP Topology' },
+    { src: './photos/techstas-detail-2.webp', caption: 'Technopark Delivery Hub' },
   ],
   sectionTitle: 'AI & SaaS Capabilities',
   detailsKicker: 'Engineering studio',

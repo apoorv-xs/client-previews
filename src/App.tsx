@@ -26,7 +26,11 @@ export function App() {
   const [slug, setSlug] = useState<string | null>(() => extractPreviewSlug());
 
   useEffect(() => {
-    const sync = () => setSlug(extractPreviewSlug());
+    const sync = () => {
+      const next = extractPreviewSlug();
+      setSlug(next);
+      window.scrollTo(0, 0);
+    };
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     return () => {

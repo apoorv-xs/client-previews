@@ -113,7 +113,11 @@ test.describe('Client Preview Kit v2.1', () => {
       const cta = page.locator('a.ed-wa-btn');
       await expect(cta).toBeVisible();
       const initialHref = await cta.getAttribute('href');
-      expect(initialHref).toMatch(new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`));
+      if (c.slug === 'southloom-3d-kasavu-showcase') {
+        expect(initialHref).toMatch(/^mailto:southloom@gmail\.com\?subject=/);
+      } else {
+        expect(initialHref).toMatch(new RegExp(`^https:\\/\\/wa\\.me\\/${c.digits}\\?text=`));
+      }
 
       // Interactive tab updates WhatsApp URL dynamically
       const secondTab = page.locator('button.ed-tab-card').nth(1);
@@ -162,6 +166,7 @@ test.describe('Client Preview Kit v2.1', () => {
 
       for (const vp of [
         { width: 1440, height: 900 },
+        { width: 1280, height: 937 },
         { width: 390, height: 844 },
       ]) {
         await page.setViewportSize(vp);

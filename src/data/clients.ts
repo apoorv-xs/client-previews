@@ -1427,8 +1427,8 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
     brandName: 'Southloom · Gems of South',
     stickyLabel: 'Southloom · Gems',
     eyebrow: 'Handloom & Heritage Jewellery',
-    city: 'Thiruvananthapuram',
-    district: 'Kowdiar · Kuravankonam',
+    city: 'Kowdiar',
+    district: 'Thiruvananthapuram',
     headline: 'Heirloom Kasavu & Temple Craft, Curated.',
     subheadline:
       'Authentic Kerala handloom sarees, zari weaves, and companion Gems of South pairings.',
