@@ -1463,6 +1463,141 @@ export const CLIENTS: readonly ClientPreviewConfig[] = [
       },
     ],
   },
+  {
+    slug: 'bloom-beyond-design',
+    category: 'interior',
+    brandName: 'Bloom & Beyond Design',
+    stickyLabel: 'Bloom & Beyond',
+    eyebrow: 'Architecture & Interior Studio',
+    city: 'Dubai',
+    district: 'UAE',
+    headline: 'Spatial Clarity, Crafted for Modern Living.',
+    subheadline:
+      'Turnkey residential interiors, architectural planning, and bespoke material palettes tailored for Dubai.',
+    phone: '+971507404584',
+    displayPhone: '+971 50 740 4584',
+    whatsappDigits: '971507404584',
+    prefilledInquiry:
+      'Hello Bloom & Beyond Design, I would like to schedule a consultation for a residential or commercial space in Dubai.',
+    hours: 'Mon–Sat · 09:30–19:00 GST',
+    highlights: ['Turnkey Interiors', 'Dubai Studio', '3D Visualization'],
+    offerings: [
+      {
+        id: 'residential',
+        title: 'Full Villa & Apartment Design',
+        subtitle: 'Concept architecture, spatial zoning, lighting plans, and custom millwork',
+        durationOrSpec: 'Concept to handover',
+        whatsappText:
+          'Hello Bloom & Beyond Design, I would like to discuss a full residential interior project.',
+      },
+      {
+        id: 'commercial',
+        title: 'Commercial & Retail Spaces',
+        subtitle: 'Brand-aligned hospitality, office, and showroom environments with build supervision',
+        durationOrSpec: 'Turnkey fit-out',
+        whatsappText:
+          'Hello Bloom & Beyond Design, I would like to enquire about a commercial or retail fit-out.',
+      },
+      {
+        id: 'consultation',
+        title: 'Studio Discovery Call',
+        subtitle: 'Walk through layout options, material boards, timeline, and budget scope',
+        durationOrSpec: '30 min · WhatsApp',
+        whatsappText:
+          'Hello Bloom & Beyond Design, I would like to book a 30-minute discovery call.',
+      },
+    ],
+  },
+  {
+    slug: 'solis-dental-clinic',
+    category: 'clinic',
+    brandName: 'Solis Dental Clinic',
+    stickyLabel: 'Solis Dental',
+    eyebrow: 'Dental & Aesthetic Clinic',
+    city: 'Dubai',
+    district: 'UAE',
+    headline: 'Gentle Precision, Confident Smiles.',
+    subheadline:
+      'Modern cosmetic dentistry, restorative care, and calm private consultations in Dubai.',
+    phone: '+971564431309',
+    displayPhone: '+971 56 443 1309',
+    whatsappDigits: '971564431309',
+    prefilledInquiry:
+      'Hello Solis Dental Clinic, I would like to book a dental consultation.',
+    hours: 'Mon–Sat · 10:00–20:00 GST',
+    highlights: ['Cosmetic Care', 'Dubai Clinic', 'Direct WhatsApp'],
+    offerings: [
+      {
+        id: 'smile-design',
+        title: 'Cosmetic Smile Design',
+        subtitle: 'Porcelain veneers, composite bonding, and professional whitening tailored to you',
+        durationOrSpec: '45 min consult',
+        whatsappText:
+          'Hello Solis Dental Clinic, I would like to enquire about cosmetic smile design.',
+      },
+      {
+        id: 'restorative',
+        title: 'Implants & Restorative Care',
+        subtitle: 'Digital scanning, ceramic crowns, and long-term structural tooth restoration',
+        durationOrSpec: 'Specialist-led',
+        whatsappText:
+          'Hello Solis Dental Clinic, I would like to book a restorative dentistry consultation.',
+      },
+      {
+        id: 'checkup',
+        title: 'Preventive Checkup & Hygiene',
+        subtitle: 'Comprehensive oral exam, gentle scaling, and personalized care planning',
+        durationOrSpec: 'Priority slot',
+        whatsappText:
+          'Hello Solis Dental Clinic, I would like to book a preventive checkup and cleaning.',
+      },
+    ],
+  },
+  {
+    slug: 'casa-branca-resort',
+    category: 'interior',
+    brandName: 'Casa Branca Resort',
+    stickyLabel: 'Casa Branca',
+    eyebrow: 'Coastal Boutique Resort',
+    city: 'Varkala',
+    district: 'Kerala',
+    headline: 'Slow Coastal Mornings, Booked Direct.',
+    subheadline:
+      'Calm boutique suites near the Varkala cliffs with direct WhatsApp room enquiries and zero platform fees.',
+    phone: '+919762091153',
+    displayPhone: '+91 97620 91153',
+    whatsappDigits: '919762091153',
+    prefilledInquiry:
+      'Hello Casa Branca Resort, I would like to check room availability and direct rates in Varkala.',
+    hours: 'Check-in 13:00 · Check-out 11:00 IST',
+    highlights: ['Varkala, Kerala', 'Direct Rates', 'Instant WhatsApp'],
+    offerings: [
+      {
+        id: 'suites',
+        title: 'Boutique Suites & Rooms',
+        subtitle: 'Airy coastal stays with private seating and relaxed Varkala hospitality',
+        durationOrSpec: 'Direct booking',
+        whatsappText:
+          'Hello Casa Branca Resort, I would like to check suite availability and rates.',
+      },
+      {
+        id: 'escapes',
+        title: 'Weekend & Extended Stays',
+        subtitle: 'Custom direct rates for couples, solo travellers, and longer coastal stays',
+        durationOrSpec: 'Flexible dates',
+        whatsappText:
+          'Hello Casa Branca Resort, I would like direct rates for a multi-night stay.',
+      },
+      {
+        id: 'local',
+        title: 'Varkala Stay Concierge',
+        subtitle: 'Airport pickup guidance, beach access tips, and seamless check-in support',
+        durationOrSpec: '24/7 support',
+        whatsappText:
+          'Hello Casa Branca Resort, I have a question about check-in and Varkala transfers.',
+      },
+    ],
+  },
 ];
 
 export function getClientBySlug(slug: string): ClientPreviewConfig | undefined {

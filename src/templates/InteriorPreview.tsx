@@ -5,7 +5,7 @@ interface Props {
   client: ClientPreviewConfig;
 }
 
-const HOTEL_SLUGS = new Set(['velvet-stay-jaipur']);
+const HOTEL_SLUGS = new Set(['velvet-stay-jaipur', 'casa-branca-resort']);
 
 const BCANTI_SLUGS = new Set(['bcanti-varkala-3d-resort']);
 

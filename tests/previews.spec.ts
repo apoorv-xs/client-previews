@@ -45,10 +45,13 @@ const ALL_CLIENTS = [
   { slug: 'bcanti-varkala-3d-resort', name: "B'Canti Boutique Beach Resort", digits: '919846445000' },
   { slug: 'techstas-3d-saas-hero', name: 'Techstas Global Innovations', digits: '917511105995' },
   { slug: 'southloom-3d-kasavu-showcase', name: 'Southloom · Gems of South', digits: '917012945209' },
+  { slug: 'bloom-beyond-design', name: 'Bloom & Beyond Design', digits: '971507404584' },
+  { slug: 'solis-dental-clinic', name: 'Solis Dental Clinic', digits: '971564431309' },
+  { slug: 'casa-branca-resort', name: 'Casa Branca Resort', digits: '919762091153' },
 ] as const;
 
 test.describe('Client Preview Kit v2.1', () => {
-  test('renders root directory with all 35 clients and navigates', async ({ page }) => {
+  test('renders root directory with all 38 clients and navigates', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     for (const c of ALL_CLIENTS) {
